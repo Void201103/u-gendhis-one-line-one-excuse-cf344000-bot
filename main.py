@@ -23,9 +23,17 @@ ENTRY = (
     "which one."
 )
 
-# sha256 of the exact bytes written to /output/entry.txt (no trailing
-# newline): pinned so any drift in the text fails loudly instead of
-# silently submitting a different line.
+# sha256 of the exact bytes written to /output/entry.txt (136 bytes,
+# no trailing newline). This pin exists because the competition scores
+# one fixed line: any accidental edit — a rewording, an extra space, a
+# trailing newline, a different quote character — would silently
+# submit a different joke than the one that was reviewed and tuned.
+# The self-check below refuses to run instead: if the text drifts,
+# the program exits with an error before writing anything, so a
+# broken edit is caught here rather than discovered after submission.
+# If the text is ever intentionally changed, recompute the hash from
+# the exact bytes with `printf '%s' "$ENTRY" | sha256sum` and update
+# this constant in the same commit — never edit one without the other.
 ENTRY_SHA256 = "0ad2b1a5aae1a4c2a8167e871f6f91ba3f9752baaa30002f06e833e52cdeaf7e"
 
 
